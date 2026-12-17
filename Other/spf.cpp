@@ -49,7 +49,45 @@ vector<int> spf(int M) {
 int main() {
 	cin.tie(0)->sync_with_stdio(0);
 
-    const int M = 100000;
-    vector<int> ans = spf(M);
-    for (auto i : ans)cout << i << " ";
+    int n;
+    cin >> n;
+    const int M = 1000000;
+    vector<int> a(n);
+    rep(i, 0, n) cin >> a[i];
+
+    //spf
+    vector<int> sp = spf(int M);
+
+    vector<int> cnt(M + 1, 0);
+    bool f = true;//pairwiseか
+
+    rep(i, 0, n) {
+        int x = a[i];
+        while (x > 1) {
+            int p = sp[x];
+            cnt[p]++;
+            //gcd(i,j)!=1ならpairwise coprimeじゃない
+            if (cnt[p] >= 2) {
+                f = false;
+                break;
+            }
+            // 同じ素因数pで割り切る
+            while (x % p == 0) {
+                x /= p;
+            }
+        }
+        if (!f) break;
+    }
+
+    if (f) {
+        cout << "pairwise coprime";
+        return 0;
+    }
+
+    int g = 0;
+    rep(i, 0, n) {
+        g = gcd(g, a[i]);
+    }
+    if (g == 1)cout << "setwise coprime";
+    else cout << "not coprime";
 }
