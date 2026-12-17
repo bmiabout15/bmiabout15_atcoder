@@ -56,7 +56,7 @@ int main() {
     rep(i, 0, n) cin >> a[i];
 
     //spf
-    vector<int> sp = spf(int M);
+    vector<int> sp = spf(M);
 
     vector<int> cnt(M + 1, 0);
     bool f = true;//pairwiseか
